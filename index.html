@@ -1,266 +1,551 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Syed Atta Mehdi - Quality Assurance Engineer</title>
-    <style>
-        :root {
-            --primary: #0969da;
-            --dark: #24292f;
-            --light-bg: #f6f8fa;
-            --border: #d0d7de;
-            --text: #1f2328;
-            --secondary: #57606a;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syed Atta Mehdi — QA Engineer</title>
+<meta name="description" content="Syed Atta Mehdi, Quality Assurance Engineer — manual testing across web, mobile and CMS platforms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12181f;
+    --ink-soft:#3a4552;
+    --muted:#67717c;
+    --paper:#ffffff;
+    --surface:#f5f7fa;
+    --line:#e3e7ec;
+    --blue:#2f5fed;
+    --blue-dark:#1e3fb8;
+    --blue-bg:#e9edfd;
+    --green:#12996b;
+    --green-bg:#e3f5ec;
+    --amber:#c8830c;
+    --amber-bg:#faf0dc;
+    --coral:#e75b48;
+    --coral-bg:#fce8e4;
+    --max:1040px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:16px;
+    line-height:1.65;
+  }
+  h1,h2,h3{
+    font-family:'Space Grotesk', sans-serif;
+    color:var(--ink);
+    margin:0;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:inherit;}
+  svg{display:block;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 32px;}
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:30;
+    background:rgba(255,255,255,0.9);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:16px; padding-bottom:16px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600; font-size:1.05rem;
+  }
+  .brand .dot{width:9px; height:9px; border-radius:50%; background:var(--green);}
+  .navlinks{display:flex; gap:28px; font-size:0.92rem;}
+  .navlinks a{text-decoration:none; color:var(--ink-soft); border-bottom:2px solid transparent; padding-bottom:4px; transition:border-color .15s ease;}
+  .navlinks a:hover{border-bottom-color:var(--blue);}
+  .navcta{
+    background:var(--ink); color:#fff; text-decoration:none;
+    padding:9px 18px; border-radius:99px; font-size:0.88rem; font-weight:500;
+  }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: var(--text);
-            background-color: var(--light-bg);
-            padding: 20px;
-        }
+  /* HERO */
+  header.hero{
+    position:relative;
+    padding:76px 0 64px;
+    background:
+      radial-gradient(600px 300px at 85% -10%, var(--blue-bg), transparent),
+      radial-gradient(500px 260px at 100% 110%, var(--green-bg), transparent);
+    overflow:hidden;
+  }
+  .hero-grid{
+    position:relative; z-index:1;
+    display:grid; grid-template-columns:auto 1.4fr 1fr; gap:44px; align-items:center;
+  }
+  .avatar{width:112px; height:112px; flex:none;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--green);
+    background:var(--green-bg); padding:5px 12px; border-radius:99px;
+    margin-bottom:16px;
+  }
+  .eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--green);}
+  .hero h1{font-size:2.7rem; line-height:1.1; font-weight:700;}
+  .hero .role{margin-top:10px; font-size:1.15rem; color:var(--blue-dark); font-weight:600;}
+  .hero p.lede{margin-top:16px; max-width:52ch; color:var(--muted); font-size:1.02rem;}
+  .hero .contact-row{margin-top:24px; display:flex; gap:18px; flex-wrap:wrap;}
+  .pill-link{
+    display:inline-flex; align-items:center; gap:8px;
+    text-decoration:none; color:var(--ink-soft); font-size:0.9rem;
+    background:var(--paper); border:1px solid var(--line); border-radius:99px;
+    padding:8px 14px; transition:border-color .15s ease, color .15s ease;
+  }
+  .pill-link:hover{border-color:var(--blue); color:var(--blue-dark);}
+  .pill-link svg{width:16px; height:16px;}
 
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: #ffffff;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 40px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        }
+  .report-card{
+    background:var(--ink); color:#fff;
+    border-radius:14px;
+    padding:26px 26px 10px;
+  }
+  .report-card .report-title{
+    font-family:'IBM Plex Mono', monospace; font-size:0.76rem; color:#9aa7bd;
+    display:flex; justify-content:space-between; margin-bottom:16px;
+  }
+  .report-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:13px 0; border-top:1px solid rgba(255,255,255,0.1);
+  }
+  .report-row:first-of-type{border-top:none;}
+  .report-row .num{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.6rem;}
+  .report-row.blue .num{color:#7c9bff;}
+  .report-row.green .num{color:#4fd6a4;}
+  .report-row.amber .num{color:#f0b955;}
+  .report-row .label{font-size:0.82rem; color:#b7c0cf; text-align:right; max-width:14ch;}
 
-        header {
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 20px;
-            margin-bottom: 30px;
-        }
+  /* SECTIONS */
+  section{padding:60px 0; border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .kicker{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--blue-dark);
+    margin-bottom:10px;
+  }
+  .kicker .num-badge{
+    width:22px; height:22px; border-radius:6px; background:var(--blue-bg); color:var(--blue-dark);
+    display:flex; align-items:center; justify-content:center; font-size:0.72rem; font-weight:600;
+  }
+  section h2{font-size:1.6rem; font-weight:600; max-width:26ch;}
+  .section-intro{margin-top:14px; max-width:64ch; color:var(--muted); font-size:1.01rem;}
 
-        h1 {
-            color: var(--dark);
-            font-size: 2.2rem;
-            margin-bottom: 5px;
-        }
+  /* WORK / CASE STUDIES */
+  .work-grid{margin-top:34px; display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+  .work-card{
+    border:1px solid var(--line); border-radius:14px; padding:22px;
+    background:var(--surface);
+    transition:border-color .15s ease;
+  }
+  .work-card:hover{border-color:var(--blue);}
+  .work-icon{
+    width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+    margin-bottom:14px;
+  }
+  .work-icon svg{width:20px; height:20px;}
+  .work-card h3{font-size:1.05rem; font-weight:600;}
+  .work-meta{font-size:0.8rem; color:var(--muted); margin-top:4px;}
+  .work-desc{color:var(--ink-soft); font-size:0.94rem; margin-top:12px;}
+  .work-tags{margin-top:14px; display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem;
+    border:1px solid var(--line); background:var(--paper); border-radius:99px; padding:4px 10px;
+    color:var(--muted);
+  }
 
-        .subtitle {
-            font-size: 1.2rem;
-            color: var(--primary);
-            font-weight: 600;
-            margin-bottom: 10px;
-        }
+  /* EXPERIENCE */
+  .job{
+    display:grid; grid-template-columns:170px 1fr; gap:24px;
+    padding:28px 0; border-top:1px solid var(--line); position:relative;
+  }
+  .job:first-child{border-top:none;}
+  .job-date{
+    font-family:'IBM Plex Mono', monospace; font-size:0.8rem; color:var(--muted); padding-top:4px;
+  }
+  .job-main{border-left:3px solid var(--line); padding-left:22px;}
+  .job.current .job-main{border-left-color:var(--green);}
+  .job-title{font-size:1.1rem; font-weight:600;}
+  .job-company{color:var(--blue-dark); font-weight:500; font-size:0.95rem; margin-top:2px;}
+  .badge{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem;
+    background:var(--green-bg); color:var(--green); border-radius:99px;
+    padding:4px 10px; margin-top:10px;
+  }
+  .job ul{margin:16px 0 0; padding-left:20px;}
+  .job li{margin-bottom:8px; color:var(--ink-soft); font-size:0.95rem;}
 
-        .contact-links {
-            font-size: 0.95rem;
-            color: var(--secondary);
-        }
+  /* SKILLS */
+  .skills-grid{margin-top:34px; display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+  .skill-card{border:1px solid var(--line); border-radius:14px; padding:22px; background:var(--paper);}
+  .skill-head{display:flex; align-items:center; gap:12px; margin-bottom:10px;}
+  .skill-icon{width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex:none;}
+  .skill-icon svg{width:20px; height:20px;}
+  .skill-card h3{font-size:1rem; font-weight:600;}
+  .skill-card p{color:var(--muted); font-size:0.9rem; margin:0;}
 
-        .contact-links a {
-            color: var(--primary);
-            text-decoration: none;
-        }
+  .browser-strip{margin-top:24px; display:flex; flex-wrap:wrap; gap:10px;}
+  .browser-chip{
+    display:flex; align-items:center; gap:8px;
+    border:1px solid var(--line); border-radius:99px; background:var(--surface);
+    padding:8px 14px; font-size:0.85rem; color:var(--ink-soft);
+  }
+  .browser-chip svg{width:16px; height:16px;}
 
-        section {
-            margin-bottom: 35px;
-        }
+  /* CERTS */
+  .cert-list{margin-top:30px; display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+  .cert{
+    display:flex; gap:16px; align-items:flex-start;
+    border:1px solid var(--line); border-radius:14px; padding:20px; background:var(--amber-bg);
+  }
+  .cert-icon{
+    width:38px; height:38px; border-radius:10px; background:var(--amber); flex:none;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .cert-icon svg{width:19px; height:19px; color:#fff; stroke:#fff;}
+  .cert-name{font-weight:600; font-size:0.97rem;}
+  .cert-issuer{color:var(--ink-soft); font-size:0.85rem; margin-top:3px;}
+  .cert-date{font-family:'IBM Plex Mono', monospace; font-size:0.76rem; color:var(--muted); margin-top:6px;}
 
-        h2 {
-            font-size: 1.4rem;
-            color: var(--dark);
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 8px;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-        }
+  /* CONTACT / FOOTER */
+  footer{padding:56px 0 40px; background:var(--surface);}
+  .contact-block{display:grid; grid-template-columns:1.2fr 1fr; gap:36px; align-items:start;}
+  .contact-block h2{font-size:1.7rem; max-width:16ch;}
+  .contact-block p{color:var(--muted); margin-top:12px; max-width:44ch;}
+  .contact-links{display:flex; flex-direction:column; gap:12px;}
+  .contact-link{
+    display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--ink);
+    background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:14px 16px;
+    transition:border-color .15s ease;
+  }
+  .contact-link:hover{border-color:var(--blue);}
+  .contact-link .ic{
+    width:34px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center; flex:none;
+  }
+  .contact-link .ic svg{width:17px; height:17px;}
+  .contact-link .txt span{display:block; font-size:0.72rem; color:var(--muted); font-family:'IBM Plex Mono', monospace;}
+  .contact-link .txt strong{font-weight:600; font-size:0.94rem;}
+  .foot-note{
+    margin-top:44px; padding-top:20px; border-top:1px solid var(--line);
+    font-size:0.82rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  }
 
-        h2::before {
-            content: "▌";
-            color: var(--primary);
-            margin-right: 8px;
-        }
+  @media (max-width:820px){
+    .navlinks{display:none;}
+    .hero-grid{grid-template-columns:1fr; text-align:left;}
+    .avatar{width:80px; height:80px;}
+    .hero h1{font-size:2.1rem;}
+    .work-grid,.skills-grid,.cert-list{grid-template-columns:1fr;}
+    .job{grid-template-columns:1fr; gap:8px;}
+    .contact-block{grid-template-columns:1fr;}
+  }
 
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 15px;
-        }
-
-        .skill-card {
-            background: var(--light-bg);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 15px;
-        }
-
-        .skill-card h3 {
-            font-size: 1rem;
-            color: var(--dark);
-            margin-bottom: 8px;
-        }
-
-        .skill-card p {
-            font-size: 0.9rem;
-            color: var(--secondary);
-        }
-
-        .job {
-            margin-bottom: 25px;
-        }
-
-        .job-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 5px;
-        }
-
-        .job-title {
-            font-size: 1.1rem;
-            font-weight: bold;
-            color: var(--dark);
-        }
-
-        .job-date {
-            font-size: 0.85rem;
-            color: var(--secondary);
-            font-weight: bold;
-        }
-
-        .job-company {
-            font-size: 0.95rem;
-            color: var(--primary);
-            margin-bottom: 8px;
-        }
-
-        ul {
-            padding-left: 20px;
-        }
-
-        li {
-            font-size: 0.95rem;
-            margin-bottom: 6px;
-        }
-
-        .cert-list {
-            list-style-type: square;
-        }
-
-        footer {
-            text-align: center;
-            font-size: 0.85rem;
-            color: var(--secondary);
-            margin-top: 40px;
-            border-top: 1px solid var(--border);
-            padding-top: 15px;
-        }
-    </style>
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
 </head>
 <body>
 
-<div class="container">
-    <header>
-        <h1>Syed Atta Mehdi</h1>
-        <div class="subtitle">Quality Assurance Engineer (Web, Mobile & CMS)</div>
-        <div class="contact-links">
-            Email: <a href="mailto:attamehdi0@gmail.com">attamehdi0@gmail.com</a> | 
-            Experience: 4+ Years | 
-            Location: Pakistan
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>Atta Mehdi</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#work">Selected work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certifications</a>
+    </div>
+    <a class="navcta" href="mailto:attamehdi15@gmail.com">Get in touch</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <svg class="avatar" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="avatarGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#2f5fed"/>
+          <stop offset="1" stop-color="#12996b"/>
+        </linearGradient>
+      </defs>
+      <circle cx="60" cy="60" r="60" fill="url(#avatarGrad)"/>
+      <text x="60" y="72" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="42" font-weight="700" fill="#ffffff">SM</text>
+    </svg>
+    <div>
+      <div class="eyebrow"><span class="dot"></span>Open to full-time QA roles</div>
+      <h1>Syed Atta Mehdi</h1>
+      <div class="role">Quality Assurance Engineer — Web, Mobile &amp; CMS</div>
+      <p class="lede">I manually test web apps, e-commerce stores and content platforms end to end — writing test cases, hunting edge cases, and tracking every defect through to a clean sign-off.</p>
+      <div class="contact-row">
+        <a class="pill-link" href="mailto:attamehdi15@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          attamehdi15@gmail.com
+        </a>
+        <a class="pill-link" href="https://linkedin.com/in/attamehdi" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8.5" r="1"/><path d="M8 11v6M12 17v-4a2 2 0 0 1 4 0v4M12 13v0"/></svg>
+          linkedin.com/in/attamehdi
+        </a>
+        <a class="pill-link" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          Karachi, Pakistan
+        </a>
+      </div>
+    </div>
+    <div class="report-card">
+      <div class="report-title"><span>test_summary.log</span><span>4+ yrs</span></div>
+      <div class="report-row blue"><span class="num">500+</span><span class="label">Defects logged &amp; tracked</span></div>
+      <div class="report-row green"><span class="num">100+</span><span class="label">Projects tested</span></div>
+      <div class="report-row amber"><span class="num">200+</span><span class="label">Test cases written</span></div>
+      <div class="report-row"><span class="num">Weekly</span><span class="label">Release cycles covered</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="kicker"><span class="num-badge">01</span>About</div>
+    <h2>Detail-oriented QA, grounded in real release cycles</h2>
+    <p class="section-intro">Over four years of hands-on manual testing across web applications, e-commerce stores and content management systems including WordPress, Webflow and Shopify. I've structured end-to-end test strategies, run cross-browser and cross-device passes, and managed defect lifecycles using Zoho Bug Tracker, Userback, GitHub Issues and Jira — with a Best in QA Department award and a 3-year service recognition along the way.</p>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="kicker"><span class="num-badge">02</span>Selected work</div>
+    <h2>A few projects I've tested end to end</h2>
+    <div class="work-grid">
+
+      <div class="work-card">
+        <div class="work-icon" style="background:var(--blue-bg); color:var(--blue-dark);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2h12M6 22h12M8 2v6l-4 6v6M16 2v6l4 6v6"/></svg>
         </div>
-    </header>
+        <h3>Hydrogen4Health</h3>
+        <div class="work-meta">Shopify Hydrogen storefront</div>
+        <p class="work-desc">Ran a full QA pass on a headless Shopify storefront, logging 181 bugs across checkout logic, product data and responsive layout before the build shipped.</p>
+        <div class="work-tags"><span class="tag">Shopify Hydrogen</span><span class="tag">Bug tracking</span><span class="tag">Checkout QA</span></div>
+      </div>
 
-    <section>
-        <h2>Professional Summary</h2>
-        <p>Detail-oriented Quality Assurance Engineer with over 4 years of hands-on experience in manual testing, UI/UX validation, regression testing, and cross-browser quality assurance across web applications, e-commerce stores, and content management systems (WordPress, Webflow, Shopify). Proven track record in structuring end-to-end test strategies, identifying critical edge cases, and managing defect lifecycles using industry-standard tools like Zoho Bug Tracker, Userback, GitHub Issues, and Jira.</p>
-    </section>
-
-    <section>
-        <h2>Core Competencies & Tools</h2>
-        <div class="skills-grid">
-            <div class="skill-card">
-                <h3>Testing Methodologies</h3>
-                <p>Manual Testing, Functional & Regression Testing, UI/UX Auditing, Smoke Testing, Edge-Case & Boundary Analysis, Responsive Testing</p>
-            </div>
-            <div class="skill-card">
-                <h3>CMS & Frameworks</h3>
-                <p>WordPress (Elementor Pro), Webflow, Shopify (OS 2.0 & Hydrogen), Wix, Squarespace</p>
-            </div>
-            <div class="skill-card">
-                <h3>Defect Tracking & QA Tools</h3>
-                <p>Zoho Bug Tracker, Userback, GitHub Issues, Jira, Trello, LambdaTest</p>
-            </div>
-            <div class="skill-card">
-                <h3>Cross-Browser Verification</h3>
-                <p>Google Chrome, Apple Safari, Mozilla Firefox, Microsoft Edge, Opera (Desktop & Mobile viewports)</p>
-            </div>
+      <div class="work-card">
+        <div class="work-icon" style="background:var(--green-bg); color:var(--green);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         </div>
-    </section>
+        <h3>ZygZagPol</h3>
+        <div class="work-meta">QA case study &amp; sign-off</div>
+        <p class="work-desc">Built out a structured test case suite and a formal QA sign-off report, used as a client-facing case study for the release.</p>
+        <div class="work-tags"><span class="tag">Test cases</span><span class="tag">Sign-off reporting</span></div>
+      </div>
 
-    <section>
-        <h2>Work Experience</h2>
-
-        <div class="job">
-            <div class="job-header">
-                <span class="job-title">Quality Assurance Engineer</span>
-                <span class="job-date">April 2026 – Present</span>
-            </div>
-            <div class="job-company">Aala Studio (Full-time)</div>
-            <ul>
-                <li>Lead end-to-end quality assurance processes for web applications, e-commerce stores, and CMS platforms.</li>
-                <li>Execute comprehensive cross-browser and cross-device visual and functional testing across Desktop, iOS, and Android viewports.</li>
-                <li>Manage defect logging, issue triage, and developer re-testing using Zoho Bug Tracker, Userback, and GitHub Issues.</li>
-                <li>Perform deep regression testing, form logic validation, interactive map element checks, and edge-case testing before client sign-off.</li>
-            </ul>
+      <div class="work-card">
+        <div class="work-icon" style="background:var(--coral-bg); color:var(--coral);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 18h6"/></svg>
         </div>
+        <h3>LymeLyt</h3>
+        <div class="work-meta">iOS application</div>
+        <p class="work-desc">Focused UX and functional testing pass on an iOS app, checking flows and interaction states across the core screens.</p>
+        <div class="work-tags"><span class="tag">iOS</span><span class="tag">UX testing</span></div>
+      </div>
 
-        <div class="job">
-            <div class="job-header">
-                <span class="job-title">Freelance QA & Test Engineer</span>
-                <span class="job-date">January 2026 – Present</span>
-            </div>
-            <div class="job-company">Upwork (Freelance)</div>
-            <ul>
-                <li>Deliver independent QA auditing, manual test case execution, and detailed site review reports for global freelance clients.</li>
-                <li>Conduct end-to-end checkout flow verification, multi-step form debugging, schema optimization checks, and link integrity audits.</li>
-                <li>Utilize visual annotation and bug tracking tools (LambdaTest, Userback, GitHub Issues) to deliver actionable defect reports.</li>
-                <li>Collaborate with international web developers and project managers to streamline fix verification and ensure smooth releases.</li>
-            </ul>
+      <div class="work-card">
+        <div class="work-icon" style="background:var(--amber-bg); color:var(--amber);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
         </div>
+        <h3>Booyah Pack · Boo Buddy Magic · ByteForge Systems</h3>
+        <div class="work-meta">Web &amp; CMS QA projects</div>
+        <p class="work-desc">Manual functional and regression testing across web builds, verifying layout, forms and content behaviour ahead of client sign-off.</p>
+        <div class="work-tags"><span class="tag">Regression</span><span class="tag">CMS QA</span></div>
+      </div>
 
-        <div class="job">
-            <div class="job-header">
-                <span class="job-title">Quality Assurance Engineer</span>
-                <span class="job-date">4+ Years Experience</span>
-            </div>
-            <div class="job-company">Fleekbiz Pvt. Ltd.</div>
-            <ul>
-                <li>Executed systematic manual test suites for 100+ client websites, web applications, and custom e-commerce stores.</li>
-                <li>Audited content management implementations across WordPress, Webflow, Shopify, Wix, and Squarespace builds.</li>
-                <li>Validated mobile and desktop HTML email signatures across Outlook and Gmail environments.</li>
-                <li>Documented QA sign-off matrices and collaborated with cross-functional development teams for timely defect resolution.</li>
-            </ul>
-        </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <section>
-        <h2>Certifications</h2>
-        <ul class="cert-list">
-            <li><strong>Web & Graphic Design Certification</strong> — JDC Foundation Pakistan (December 2017)</li>
-            <li><strong>Fundamentals of WordPress Certification</strong></li>
+<section id="experience">
+  <div class="wrap">
+    <div class="kicker"><span class="num-badge">03</span>Experience</div>
+    <h2>Where I've worked</h2>
+
+    <div class="job current">
+      <div class="job-date">Apr 2026 — Present</div>
+      <div class="job-main">
+        <div class="job-title">Quality Assurance Engineer</div>
+        <div class="job-company">Aala Studio — Full-time</div>
+        <span class="badge"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Current</span>
+        <ul>
+          <li>Lead end-to-end QA across web applications, e-commerce stores and CMS platforms.</li>
+          <li>Run cross-browser and cross-device visual and functional testing across desktop, iOS and Android viewports.</li>
+          <li>Manage defect logging, triage and developer re-testing with Zoho Bug Tracker, Userback and GitHub Issues.</li>
+          <li>Handle regression testing, form logic validation, interactive map checks and edge-case testing before client sign-off.</li>
         </ul>
-    </section>
+      </div>
+    </div>
 
-    <footer>
-        <p>© Syed Atta Mehdi | Built & Hosted on GitHub Pages</p>
-    </footer>
-</div>
+    <div class="job">
+      <div class="job-date">Jan 2026 — Present</div>
+      <div class="job-main">
+        <div class="job-title">Freelance QA &amp; Test Engineer</div>
+        <div class="job-company">Upwork</div>
+        <ul>
+          <li>Deliver independent QA audits, manual test execution and detailed site review reports for freelance clients.</li>
+          <li>Run checkout flow verification, multi-step form debugging, schema checks and link integrity audits.</li>
+          <li>Use LambdaTest, Userback and GitHub Issues to produce actionable defect reports.</li>
+          <li>Work directly with international developers and PMs to verify fixes and keep releases moving.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-date">Jan 2022 — Apr 2026</div>
+      <div class="job-main">
+        <div class="job-title">Quality Assurance Executive</div>
+        <div class="job-company">Fleekbiz Pvt. Ltd.</div>
+        <ul>
+          <li>Executed manual test suites for 100+ client websites, web applications and e-commerce stores.</li>
+          <li>Audited CMS implementations across WordPress, Webflow, Shopify, Wix and Squarespace builds.</li>
+          <li>Validated HTML email signatures across Outlook and Gmail, on mobile and desktop.</li>
+          <li>Documented QA sign-off matrices and coordinated defect resolution with cross-functional dev teams.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="kicker"><span class="num-badge">04</span>Skills &amp; tools</div>
+    <h2>Core competencies</h2>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-head">
+          <div class="skill-icon" style="background:var(--blue-bg); color:var(--blue-dark);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <h3>Testing methodologies</h3>
+        </div>
+        <p>Manual testing, functional &amp; regression testing, UI/UX auditing, smoke testing, edge-case &amp; boundary analysis, responsive testing.</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-head">
+          <div class="skill-icon" style="background:var(--green-bg); color:var(--green);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>CMS &amp; frameworks</h3>
+        </div>
+        <p>WordPress (Elementor Pro), Webflow, Shopify (OS 2.0 &amp; Hydrogen), Wix, Squarespace.</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-head">
+          <div class="skill-icon" style="background:var(--coral-bg); color:var(--coral);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+          </div>
+          <h3>Defect tracking &amp; QA tools</h3>
+        </div>
+        <p>Zoho Bug Tracker, Userback, GitHub Issues, Jira, Trello, LambdaTest.</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-head">
+          <div class="skill-icon" style="background:var(--amber-bg); color:var(--amber);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+          </div>
+          <h3>Test automation</h3>
+        </div>
+        <p>Cypress with TypeScript — built and maintained a reusable test setup for form validation.</p>
+      </div>
+    </div>
+
+    <div class="browser-strip">
+      <div class="browser-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/></svg>Chrome</div>
+      <div class="browser-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-4z"/></svg>Safari</div>
+      <div class="browser-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg>Firefox</div>
+      <div class="browser-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/></svg>Edge</div>
+      <div class="browser-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Opera</div>
+      <div class="browser-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18"/></svg>Desktop &amp; mobile viewports</div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <div class="kicker"><span class="num-badge">05</span>Certifications</div>
+    <h2>Certifications</h2>
+    <div class="cert-list">
+      <div class="cert">
+        <div class="cert-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M12 15l-5.5 3 1-6-4.5-4h6L12 2l3 6h6l-4.5 4 1 6z"/></svg>
+        </div>
+        <div>
+          <div class="cert-name">Web &amp; Graphic Design Certification</div>
+          <div class="cert-issuer">JDC Foundation Pakistan</div>
+          <div class="cert-date">Dec 2017</div>
+        </div>
+      </div>
+      <div class="cert">
+        <div class="cert-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M12 15l-5.5 3 1-6-4.5-4h6L12 2l3 6h6l-4.5 4 1 6z"/></svg>
+        </div>
+        <div>
+          <div class="cert-name">Fundamentals of WordPress Certification</div>
+          <div class="cert-issuer">&nbsp;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-block">
+      <div>
+        <h2>Let's talk testing</h2>
+        <p>Open to full-time QA roles and freelance audits — web, mobile or CMS. Reach out directly or find me on LinkedIn.</p>
+      </div>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:attamehdi15@gmail.com">
+          <div class="ic" style="background:var(--blue-bg); color:var(--blue-dark);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          </div>
+          <div class="txt"><span>Email</span><strong>attamehdi15@gmail.com</strong></div>
+        </a>
+        <a class="contact-link" href="https://linkedin.com/in/attamehdi" target="_blank" rel="noopener">
+          <div class="ic" style="background:var(--green-bg); color:var(--green);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8.5" r="1"/><path d="M8 11v6M12 17v-4a2 2 0 0 1 4 0v4"/></svg>
+          </div>
+          <div class="txt"><span>LinkedIn</span><strong>linkedin.com/in/attamehdi</strong></div>
+        </a>
+        <a class="contact-link" href="#">
+          <div class="ic" style="background:var(--amber-bg); color:var(--amber);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          </div>
+          <div class="txt"><span>Location</span><strong>Karachi, Pakistan</strong></div>
+        </a>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>© <span id="year"></span> Syed Atta Mehdi</span>
+      <span>Built &amp; hosted on GitHub Pages</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 
 </body>
 </html>
