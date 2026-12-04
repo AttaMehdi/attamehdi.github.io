@@ -1,6 +1,6 @@
-// Website Speed Check — uses the free Google PageSpeed Insights API.
+﻿// Website Speed Check — uses the free Google PageSpeed Insights API.
 // Optional: paste a free API key from Google Cloud (PageSpeed Insights API) to avoid rate limits.
-const API_KEY = '';
+const API_KEY = 'AIzaSyAgccdPwWgz2QExpNJm1KFzFwVqlRsTNGA';
 
 const $ = id => document.getElementById(id);
 document.getElementById('year').textContent = new Date().getFullYear();
