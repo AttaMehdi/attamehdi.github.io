@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Website Speed Check | Syed Atta Mehdi</title>
+  <meta name="description" content="Free website speed check for small businesses. Get your mobile and desktop speed score, Core Web Vitals and the top fixes in plain language.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="speed-check.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html"><span class="dot"></span>SAM</a>
+    <a class="btn btn-light nav-back" href="index.html">&larr; Back to portfolio</a>
+  </div>
+</header>
+
+<main>
+  <section class="sc-hero">
+    <div class="wrap narrow">
+      <span class="pill"><span class="pulse"></span>Free tool</span>
+      <h1>How fast is your website?</h1>
+      <p class="lead">Enter your website address. In about a minute you'll get a speed score for mobile and desktop, the key loading numbers, and the top fixes in plain language.</p>
+
+      <form id="sc-form" class="sc-form" novalidate>
+        <label for="sc-url" class="sr-only">Website address</label>
+        <input id="sc-url" type="text" inputmode="url" autocomplete="url" placeholder="yourwebsite.com" required>
+        <button class="btn btn-dark" type="submit" id="sc-btn">Run speed check</button>
+      </form>
+      <p class="sc-fine">The test is run by Google PageSpeed Insights. It opens your page once, like a normal visitor, and puts no extra load on your site.</p>
+      <p class="sc-error" id="sc-error" role="alert" hidden></p>
+    </div>
+  </section>
+
+  <section class="sc-loading wrap narrow" id="sc-loading" hidden aria-live="polite">
+    <div class="spinner" aria-hidden="true"></div>
+    <p><strong>Testing your site&hellip;</strong></p>
+    <p class="muted" id="sc-step">Loading the page on a simulated mobile phone</p>
+  </section>
+
+  <section class="sc-results wrap" id="sc-results" hidden>
+    <div class="sc-res-head">
+      <div>
+        <p class="eyebrow">Report for</p>
+        <h2 id="sc-site"></h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Device">
+        <button role="tab" class="tab active" data-dev="mobile" aria-selected="true">Mobile</button>
+        <button role="tab" class="tab" data-dev="desktop" aria-selected="false">Desktop</button>
+      </div>
+    </div>
+
+    <div class="sc-top">
+      <div class="gauge-card">
+        <div class="gauge" id="sc-gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="bar" id="sc-bar"/></svg><span id="sc-score">&ndash;</span></div>
+        <p class="gauge-label" id="sc-verdict"></p>
+        <p class="muted small">Speed score out of 100</p>
+      </div>
+      <div class="metrics" id="sc-metrics"></div>
+    </div>
+
+    <h3 class="sc-sub">What's slowing it down</h3>
+    <ol class="issues" id="sc-issues"></ol>
+
+    <aside class="sc-cta">
+      <div>
+        <h3>Want a free detailed audit?</h3>
+        <p>I'll review your site and send a short, practical list of what to fix first, from speed and mobile layout to broken links and checkout issues.</p>
+      </div>
+      <a class="btn btn-dark" id="sc-cta-link" href="mailto:attamehdi15@gmail.com?subject=Free%20website%20audit">Contact me</a>
+    </aside>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>&copy; <span id="year">2026</span> Syed Atta Mehdi</span>
+    <span>Data from Google PageSpeed Insights</span>
+  </div>
+</footer>
+
+<script src="speed-check.js"></script>
+</body>
+</html>
