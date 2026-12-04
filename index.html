@@ -157,9 +157,16 @@
       <p class="eyebrow"><span>03</span> Test automation</p>
       <div class="sec-head">
         <h2>5 core e-commerce flows, automated with Playwright</h2>
-        <a class="btn btn-light" href="https://github.com/attamehdi/playwright-ecommerce-regression" target="_blank" rel="noopener">View code on GitHub &rarr;</a>
+        <div class="sec-actions">
+          <a class="btn btn-light" href="https://github.com/AttaMehdi/playwright-ecommerce-regression" target="_blank" rel="noopener">View code on GitHub &rarr;</a>
+          <a class="btn btn-dark" href="https://attamehdi.github.io/playwright-ecommerce-regression/" target="_blank" rel="noopener">Latest test report &rarr;</a>
+        </div>
       </div>
-      <p class="sec-intro">A regression suite written in Playwright (JavaScript) against a public demo store. It runs on desktop Chrome and a mobile profile and checks business rules, not just that buttons exist.</p>
+      <p class="sec-intro">A regression suite written in Playwright (JavaScript) against a public demo store. It runs on desktop Chrome and a mobile profile, checks business rules (not just that buttons exist), and re-runs automatically every day on GitHub Actions.</p>
+      <a class="ci-badge" href="https://github.com/AttaMehdi/playwright-ecommerce-regression/actions/workflows/playwright.yml" target="_blank" rel="noopener">
+        <img src="https://github.com/AttaMehdi/playwright-ecommerce-regression/actions/workflows/playwright.yml/badge.svg" alt="Playwright Tests status on GitHub Actions" height="20" onerror="this.parentElement.hidden=true">
+        <span>Live status from GitHub Actions</span>
+      </a>
 
       <div class="auto-grid">
         <ol class="flows">
@@ -170,22 +177,10 @@
           <li><span class="n">05</span><div><h3>Logout &amp; session</h3><p>Logout works and protected pages are blocked afterwards.</p></div></li>
         </ol>
 
-        <div class="terminal" aria-label="Test run output">
-          <div class="term-bar"><i></i><i></i><i></i><span>npx playwright test</span></div>
-<pre><code><span class="dim">Running 26 tests using 6 workers</span>
-
-<span class="pass">&#10003;</span> Flow 1: Login <span class="dim">&rsaquo; valid user lands on products</span>
-<span class="pass">&#10003;</span> Flow 1: Login <span class="dim">&rsaquo; locked-out user sees error</span>
-<span class="pass">&#10003;</span> Flow 2: Catalog <span class="dim">&rsaquo; sort price low to high</span>
-<span class="pass">&#10003;</span> Flow 2: Catalog <span class="dim">&rsaquo; detail matches list</span>
-<span class="pass">&#10003;</span> Flow 3: Cart <span class="dim">&rsaquo; badge and cart stay in sync</span>
-<span class="pass">&#10003;</span> Flow 3: Cart <span class="dim">&rsaquo; cart survives reload</span>
-<span class="pass">&#10003;</span> Flow 4: Checkout <span class="dim">&rsaquo; subtotal + tax = total</span>
-<span class="pass">&#10003;</span> Flow 4: Checkout <span class="dim">&rsaquo; order completes</span>
-<span class="pass">&#10003;</span> Flow 5: Session <span class="dim">&rsaquo; logout blocks protected pages</span>
-<span class="dim">  &hellip; desktop + mobile</span>
-
-<span class="pass">26 passed</span> <span class="dim">(20.9s)</span></code></pre>
+        <div class="terminal" aria-label="Demo video of the automated test run">
+          <div class="term-bar"><i></i><i></i><i></i><span>Playwright running all 5 flows &middot; no human input</span></div>
+          <video class="demo-video" src="media/playwright-demo.mp4" poster="media/playwright-demo-poster.jpg" controls muted playsinline loop preload="none" width="1280" height="720"></video>
+          <div class="term-result"><span class="pass">&#10003; 26 passed</span> <span class="dim">13 tests &times; desktop + mobile</span></div>
           <pre class="snippet"><code><span class="k">test</span>(<span class="s">'item total + tax equals the order total'</span>, <span class="k">async</span> ({ page }) =&gt; {
   <span class="c">// ...fill customer details, continue</span>
   <span class="k">expect</span>(subtotal).toBeCloseTo(sum, 2);
