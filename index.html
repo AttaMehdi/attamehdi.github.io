@@ -162,7 +162,7 @@
           <a class="btn btn-dark" href="https://attamehdi.github.io/playwright-ecommerce-regression/" target="_blank" rel="noopener">Latest test report &rarr;</a>
         </div>
       </div>
-      <p class="sec-intro">A regression suite written in Playwright (JavaScript) against a public demo store. It runs on desktop Chrome and a mobile profile, checks business rules (not just that buttons exist), and re-runs automatically every day on GitHub Actions.</p>
+      <p class="sec-intro">A regression suite written in Playwright (JavaScript) for an online clothing store (AutomationExercise, a public practice site). It signs up a test customer, shops, and places a full order, on desktop and mobile, checks business rules (not just that buttons exist), and re-runs automatically every day on GitHub Actions.</p>
       <a class="ci-badge" href="https://github.com/AttaMehdi/playwright-ecommerce-regression/actions/workflows/playwright.yml" target="_blank" rel="noopener">
         <img src="https://github.com/AttaMehdi/playwright-ecommerce-regression/actions/workflows/playwright.yml/badge.svg" alt="Playwright Tests status on GitHub Actions" height="20" onerror="this.parentElement.hidden=true">
         <span>Live status from GitHub Actions</span>
@@ -170,25 +170,23 @@
 
       <div class="auto-grid">
         <ol class="flows">
-          <li><span class="n">01</span><div><h3>Login</h3><p>Valid login, locked-out user error, empty-form validation.</p></div></li>
-          <li><span class="n">02</span><div><h3>Product catalog</h3><p>Price and name sorting; product detail matches the list.</p></div></li>
-          <li><span class="n">03</span><div><h3>Cart</h3><p>Add and remove items, badge count, cart survives a page reload.</p></div></li>
-          <li><span class="n">04</span><div><h3>Checkout</h3><p>Required-field checks; item total + tax equals the order total; order completes.</p></div></li>
-          <li><span class="n">05</span><div><h3>Logout &amp; session</h3><p>Logout works and protected pages are blocked afterwards.</p></div></li>
+          <li><span class="n">01</span><div><h3>Search &amp; browse</h3><p>Search results, empty search, category and brand filters.</p></div></li>
+          <li><span class="n">02</span><div><h3>Product details</h3><p>Price, stock and brand shown; chosen quantity reaches the cart with the right total.</p></div></li>
+          <li><span class="n">03</span><div><h3>Cart</h3><p>Line total = price &times; quantity; removing items until the cart is empty.</p></div></li>
+          <li><span class="n">04</span><div><h3>Account</h3><p>Sign-up, logout and login; wrong password and duplicate email are rejected.</p></div></li>
+          <li><span class="n">05</span><div><h3>Checkout</h3><p>Address and order total verified, test-card payment, order confirmed.</p></div></li>
         </ol>
 
         <div class="terminal" aria-label="Demo video of the automated test run">
           <div class="term-bar"><i></i><i></i><i></i><span>Playwright running all 5 flows &middot; no human input</span></div>
           <video class="demo-video" src="media/playwright-demo.mp4" poster="media/playwright-demo-poster.jpg" controls muted playsinline loop preload="none" width="1280" height="720"></video>
-          <div class="term-result"><span class="pass">&#10003; 26 passed</span> <span class="dim">13 tests &times; desktop + mobile</span></div>
-          <pre class="snippet"><code><span class="k">test</span>(<span class="s">'item total + tax equals the order total'</span>, <span class="k">async</span> ({ page }) =&gt; {
-  <span class="c">// ...fill customer details, continue</span>
-  <span class="k">expect</span>(subtotal).toBeCloseTo(sum, 2);
-  <span class="k">expect</span>(total).toBeCloseTo(subtotal + tax, 2);
-  <span class="k">await</span> page.getByTestId(<span class="s">'finish'</span>).click();
-  <span class="k">await expect</span>(page.getByTestId(<span class="s">'complete-header'</span>))
-    .toHaveText(<span class="s">'Thank you for your order!'</span>);
-});</code></pre>
+          <div class="term-result"><span class="pass">&#10003; 20 passed</span> <span class="dim">12 desktop + 8 mobile</span></div>
+          <pre class="snippet"><code><span class="c">// Flow 5: order total = sum of the cart lines</span>
+<span class="k">const</span> total = toPrice(<span class="k">await</span> page.locator(<span class="s">'.cart_total_price'</span>).last().innerText());
+<span class="k">expect</span>(total).toBe(lineTotals.reduce((a, b) =&gt; a + b, 0));
+<span class="k">await expect</span>(page.locator(<span class="s">'#address_delivery'</span>)).toContainText(<span class="s">'John Carter'</span>);
+<span class="k">await</span> page.getByTestId(<span class="s">'pay-button'</span>).click();
+<span class="k">await expect</span>(page.getByTestId(<span class="s">'order-placed'</span>)).toBeVisible();</code></pre>
         </div>
       </div>
     </div>
