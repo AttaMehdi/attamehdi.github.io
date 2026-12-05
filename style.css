@@ -138,7 +138,7 @@ h1 { font-size: clamp(2.4rem, 5.5vw, 3.6rem); margin: 18px 0 8px; letter-spacing
 .term-bar i:nth-child(1) { background: #f87171; } .term-bar i:nth-child(2) { background: #fbbf24; } .term-bar i:nth-child(3) { background: #4ade80; }
 .term-bar span { margin-left: 8px; }
 .terminal pre { margin: 0; padding: 16px 18px; overflow-x: auto; font: .8rem/1.7 var(--mono); color: #e2e8f0; }
-.terminal .snippet { border-top: 1px solid #1e293b; background: #0e1628; }
+.terminal .snippet { border-top: 1px solid #1e293b; background: #0e1628; white-space: pre-wrap; word-break: break-word; overflow-x: hidden; }
 .demo-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
 .term-result { padding: 10px 18px; font: .8rem var(--mono); border-top: 1px solid #1e293b; display: flex; gap: 12px; flex-wrap: wrap; }
 .sec-actions { display: flex; gap: 10px; flex-wrap: wrap; }
